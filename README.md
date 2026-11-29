@@ -323,6 +323,20 @@ must be owned by the user running the bridge and not readable by group or others
 uv run --locked --extra dev pytest -q tests
 ```
 
+## Contributing and support
+
+Bug reports and pull requests are welcome through this repository's Issues and Pull requests
+tabs. When reporting a problem, include the bridge's version (the `version` line of
+`pyproject.toml` in your copy, or the release you downloaded), your Linux distribution, the
+printer or scanner model, and the relevant `sudo journalctl -u m365-scan-bridge -n 100` lines.
+Before posting, remove IP addresses, host names, usernames, mailbox addresses, tenant and client
+IDs, and file names. Never paste a secret, certificate key, token or password.
+
+Report a security problem privately instead, as [SECURITY.md](SECURITY.md) describes.
+
+This is a small project maintained in spare time, offered as is under the licence below, with no
+guaranteed response time.
+
 ## Licence
 
 MIT; see [LICENSE](LICENSE).
