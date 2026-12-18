@@ -1,7 +1,9 @@
 name: release-please
 
 # Opens and updates a release pull request from the Conventional Commit titles merged to main;
-# merging it tags the version and publishes a GitHub release.
+# merging it tags the version and publishes a GitHub release. When the App's secrets are shared,
+# the pull request merges itself once the required `test` check passes; otherwise it is merged
+# by hand.
 #
 # The token: the organisation's pipeline App when its secrets are shared with this repository,
 # so the release pull request triggers CI; otherwise the workflow's own token, whose pull
@@ -28,6 +30,18 @@ jobs:
         with:
           app-id: ${{ secrets.PIPELINE_APP_ID }}
           private-key: ${{ secrets.PIPELINE_APP_PRIVATE_KEY }}
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+      - id: release
+        uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         with:
           token: ${{ steps.app-token.outputs.token || github.token }}
+      # A release pull request merges itself once the required `test` check passes, public
+      # releases merging on the same terms as private ones (estate story unattended-host RL1a).
+      # It is armed with the App token, so the App's merge is a push that runs this workflow
+      # again and cuts the tag; a merge armed with the workflow's own token would start no
+      # workflow.
+      - name: Arm the release pull request to merge itself
+        if: ${{ steps.release.outputs.prs_created == 'true' && steps.app-token.outputs.token != '' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR: ${{ fromJSON(steps.release.outputs.pr).number }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash
