@@ -38,11 +38,12 @@ jobs:
       # releases merging on the same terms as private ones (estate story unattended-host RL1a).
       # It is armed with the App token, so the App's merge is a push that runs this workflow
       # again and cuts the tag; a merge armed with the workflow's own token would start no
-      # workflow. It keys on `pr`, not `prs_created`: the run that cuts the tag reports
-      # prs_created true with no `pr`.
+      # workflow. A step's `env` is evaluated before its `if`, and `pr` is empty on a run that
+      # opens no pull request (the one that cuts the tag), so the number is read in the shell,
+      # never with fromJSON in `env`.
       - name: Arm the release pull request to merge itself
         if: ${{ steps.release.outputs.pr != '' && steps.app-token.outputs.token != '' }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          PR: ${{ fromJSON(steps.release.outputs.pr).number }}
-        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash
+          PR_JSON: ${{ steps.release.outputs.pr }}
+        run: gh pr merge "$(jq -r .number <<<"$PR_JSON")" --repo "$GITHUB_REPOSITORY" --auto --squash
