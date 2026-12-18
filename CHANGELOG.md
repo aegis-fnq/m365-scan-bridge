@@ -4,6 +4,13 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.2](https://github.com/aegis-fnq/m365-scan-bridge/compare/m365-scan-bridge-v0.2.1...m365-scan-bridge-v0.2.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **release:** arm only when release-please names a release pull request (RL1a) ([432ee83](https://github.com/aegis-fnq/m365-scan-bridge/commit/432ee83091d408e7dbdf962c3e42d0ee59812f37))
+
 ## [0.2.1](https://github.com/aegis-fnq/m365-scan-bridge/compare/m365-scan-bridge-v0.2.0...m365-scan-bridge-v0.2.1) (2026-12-18)
 
 
